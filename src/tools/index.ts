@@ -50,6 +50,10 @@ import isAppInstalled from './app-management/is-app-installed.js';
 import deepLink from './app-management/deep-link.js';
 import getContexts from './context/get-contexts.js';
 import switchContext from './context/switch-context.js';
+import openPreviewLink from './expo/open-preview-link.js';
+import findViewByTestId from './expo/find-view-by-testid.js';
+import tapByTestId from './expo/tap-by-testid.js';
+import takeScreenshotByTestId from './expo/take-screenshot-by-testid.js';
 
 export default function registerTools(server: FastMCP): void {
   // Wrap addTool to inject logging around tool execution
@@ -172,6 +176,12 @@ export default function registerTools(server: FastMCP): void {
   // Test Generation
   generateLocators(server);
   generateTest(server);
+
+  // Expo Tools
+  openPreviewLink(server);
+  findViewByTestId(server);
+  tapByTestId(server);
+  takeScreenshotByTestId(server);
 
   // Documentation
   answerAppium(server);

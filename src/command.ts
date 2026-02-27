@@ -259,6 +259,46 @@ export async function getElementText(
   return await driver.getElementText(elementUUID);
 }
 
+/**
+ * Get an attribute value from an element.
+ *
+ * @param driver - The driver instance to query.
+ * @param elementUUID - Identifier of the element.
+ * @param attributeName - Name of the attribute to retrieve.
+ * @returns The attribute value, or null if not present.
+ */
+export async function getElementAttribute(
+  driver: DriverInstance,
+  elementUUID: string,
+  attributeName: string
+): Promise<string | null> {
+  if (isAndroidUiautomator2DriverSession(driver)) {
+    return await driver.getAttribute(attributeName, elementUUID);
+  } else if (isXCUITestDriverSession(driver)) {
+    return await driver.getAttribute(attributeName, elementUUID);
+  }
+  return await (driver as Client).getElementAttribute(elementUUID, attributeName);
+}
+
+/**
+ * Get the tag name (type) of an element.
+ *
+ * @param driver - The driver instance to query.
+ * @param elementUUID - Identifier of the element.
+ * @returns The element's tag name.
+ */
+export async function getElementTagName(
+  driver: DriverInstance,
+  elementUUID: string
+): Promise<string> {
+  if (isAndroidUiautomator2DriverSession(driver)) {
+    return await driver.getName(elementUUID);
+  } else if (isXCUITestDriverSession(driver)) {
+    return await driver.getName(elementUUID);
+  }
+  return await (driver as Client).getElementTagName(elementUUID);
+}
+
 export async function getActiveElement(
   driver: DriverInstance
 ): Promise<AppiumElement> {
